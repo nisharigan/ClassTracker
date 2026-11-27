@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Class Tracker</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFFBDC;--ink:#050505;--card:#0b0b0b;--line:#2a2523;--txt:#fff8e6;--mut:#a79f92;--red:#d2361e;--red2:#8f1d10;--ok:#4fbf7f;--cream:#e8e3c8;--r:28px;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:90px}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;padding:0 0 60px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:20;background:rgba(5,5,5,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:20px;padding:14px 20px;max-width:1180px;margin:0 auto;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px;color:var(--txt);margin-right:auto}
+.logo i{width:40px;height:40px;border-radius:11px;background:linear-gradient(145deg,var(--red),var(--red2));display:grid;place-items:center;font-style:normal;font-size:20px}
+.logo b{font-size:19px;letter-spacing:-.02em;display:block;line-height:1.1}
+.logo small{font-size:11px;color:var(--mut)}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav button{background:none;border:0;color:var(--mut);padding:10px 14px;font-weight:500;font-size:15px;border-bottom:2px solid transparent}
+nav button:hover{color:var(--txt)}
+nav button.on{color:var(--txt);border-color:var(--red)}
+.btn{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:999px;padding:12px 22px;font-weight:600;background:linear-gradient(135deg,var(--red),var(--red2));color:#fff;box-shadow:0 8px 24px -8px rgba(210,54,30,.6);transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.ghost{background:none;border:1px solid var(--line);box-shadow:none;color:var(--txt)}
+.btn.sm{padding:7px 14px;font-size:13px}
+h1{font-size:clamp(30px,4.5vw,46px);letter-spacing:-.035em;line-height:1.05;margin:36px 0 6px;font-weight:800}
+.sub{color:#5b5547;margin-bottom:26px}
+.grid{display:grid;gap:18px}
+.g4{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+.card{background:var(--card);color:var(--txt);border-radius:var(--r);padding:26px;border:1px solid #1b1716;position:relative;overflow:hidden}
+.card.glow{background:radial-gradient(120% 90% at 100% 100%,rgba(210,54,30,.28),transparent 60%),var(--card)}
+.lbl{color:var(--mut);font-size:13px;font-weight:500}
+.big{font-size:38px;font-weight:800;letter-spacing:-.03em;margin-top:6px}
+.big.red{color:#ff6a50}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:12.5px;font-weight:500;color:var(--txt)}
+.pill.red{color:#ff6a50;border-color:#5a2018;background:rgba(210,54,30,.1)}
+.pill.ok{color:var(--ok);border-color:#1d4a30;background:rgba(79,191,127,.08)}
+h2{font-size:22px;letter-spacing:-.02em;margin:34px 0 16px;font-weight:700}
+h3{font-size:21px;letter-spacing:-.025em;font-weight:700;margin:12px 0 4px}
+.red-t{color:#ff5a3f;font-size:14px;font-weight:600}
+.prog{height:8px;border-radius:9px;background:#221d1b;margin:16px 0 8px;overflow:hidden}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--red2),var(--red));border-radius:9px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sp{justify-content:space-between}
+.mut{color:var(--mut);font-size:14px;line-height:1.55}
+.num{font-weight:800;font-size:15px;color:#ff6a50}
+.log{display:grid;grid-template-columns:96px 1fr;gap:22px}
+.date{text-align:center;border-right:1px solid var(--line);padding-right:18px}
+.date b{font-size:34px;letter-spacing:-.03em;display:block;line-height:1}
+.date span{font-size:12px;color:var(--mut)}
+.file{display:inline-flex;gap:8px;align-items:center;background:#171312;border:1px solid var(--line);border-radius:12px;padding:7px 12px;font-size:13px;margin:8px 8px 0 0;color:var(--txt);cursor:pointer}
+.file:hover{border-color:var(--red)}
+.ic{background:none;border:1px solid var(--line);border-radius:50%;width:34px;height:34px;color:var(--txt)}
+.ic:hover{border-color:var(--red);color:#ff6a50}
+.tools{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.tools input,.tools select,.f input,.f select,.f textarea{background:#14100f;border:1px solid var(--line);border-radius:14px;padding:12px 14px;width:100%;color:var(--txt)}
+.tools input,.tools select{width:auto;min-width:200px;background:var(--card)}
+.empty{border:2px dashed #cfc79a;border-radius:var(--r);padding:44px;text-align:center;color:#5b5547}
+dialog{border:1px solid var(--line);border-radius:var(--r);background:var(--card);color:var(--txt);width:min(640px,94vw);max-height:92vh;padding:28px;margin:auto}
+dialog::backdrop{background:rgba(0,0,0,.65)}
+.f{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+.f label{font-size:13px;color:var(--mut);display:grid;gap:6px;font-weight:500}
+.f .w{grid-column:1/-1}
+.chk{display:flex!important;grid-auto-flow:column;align-items:center;gap:10px;color:var(--txt)!important;font-size:14px!important}
+.chk input{width:18px;accent-color:var(--red)}
+.pay{display:flex;gap:14px;align-items:center;padding:13px 0;border-top:1px solid #1f1a18}
+.pay input{width:18px;height:18px;accent-color:var(--red)}
+.pay .grow{flex:1}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(90px);background:var(--ink);color:var(--txt);padding:13px 22px;border-radius:999px;border:1px solid var(--red);transition:.3s;z-index:99}
+#toast.on{transform:translateX(-50%)}
+@media(max-width:640px){.log{grid-template-columns:1fr}.date{border:0;text-align:left;display:flex;gap:10px;align-items:baseline;padding:0}.f{grid-template-columns:1fr}.bar{gap:10px}.card{padding:20px}}
+/* polish: hover glow */
+.btn,.card,.ic,.file,.pill,nav button,.tools input,.tools select,.f input,.f select,.f textarea,.empty{transition:box-shadow .25s,border-color .25s,transform .2s,color .2s,background .2s}
+.btn:hover,.btn.ghost:hover{box-shadow:0 0 0 1px rgba(255,120,90,.55),0 0 30px rgba(210,54,30,.65),0 10px 30px -8px rgba(210,54,30,.7)}
+.btn.ghost:hover{border-color:var(--red);background:rgba(210,54,30,.12)}
+.btn:active{transform:translateY(0) scale(.98)}
+.card:hover{border-color:#6a2519;box-shadow:0 0 0 1px rgba(210,54,30,.25),0 0 46px -6px rgba(210,54,30,.45);transform:translateY(-2px)}
+.ic:hover{box-shadow:0 0 16px rgba(210,54,30,.6);background:rgba(210,54,30,.12)}
+.file:hover{box-shadow:0 0 18px rgba(210,54,30,.45)}
+.pill:hover{border-color:var(--red);box-shadow:0 0 14px rgba(210,54,30,.35)}
+nav button:hover{text-shadow:0 0 14px rgba(255,106,80,.8)}
+nav button.on{text-shadow:0 0 14px rgba(255,106,80,.55)}
+.tools input:hover,.tools select:hover,.f input:hover,.f select:hover,.f textarea:hover{border-color:#5a2018}
+.tools input:focus,.tools select:focus,.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(210,54,30,.25),0 0 20px rgba(210,54,30,.3)}
+.pay:hover{background:rgba(210,54,30,.06)}
+dialog.card:hover,dialog:hover{transform:none}
+.prog i{box-shadow:0 0 12px rgba(210,54,30,.7)}
+.logo i{box-shadow:0 0 22px -4px rgba(210,54,30,.7)}
+.empty:hover{border-color:var(--red);box-shadow:0 0 30px rgba(210,54,30,.2)}
+footer a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--red);transition:.2s}
+footer a:hover{color:var(--red);text-shadow:0 0 12px rgba(210,54,30,.5)}
+footer .dev{display:inline-grid;gap:6px;background:var(--card);color:var(--txt);border-radius:22px;padding:22px 32px;margin-top:6px;text-align:left;transition:box-shadow .25s}
+footer .dev:hover{box-shadow:0 0 40px -6px rgba(210,54,30,.55)}
+footer .dev b{color:var(--txt)}
+footer .dev a{color:#ff6a50;border-color:transparent}
+footer .dev .t{color:#ff6a50;font-weight:700;font-size:15px}
+#loader{position:fixed;inset:0;z-index:200;background:var(--ink);display:grid;place-items:center;transition:opacity .5s,visibility .5s}
+#loader.off{opacity:0;visibility:hidden}
+#loader div{text-align:center;color:var(--txt)}
+#loader i{width:76px;height:76px;border-radius:22px;background:linear-gradient(145deg,var(--red),var(--red2));display:grid;place-items:center;font-style:normal;font-size:38px;margin:0 auto 20px;box-shadow:0 0 60px -10px rgba(210,54,30,.7);animation:pulse 1.2s ease-in-out infinite}
+#loader b{font-size:22px;letter-spacing:-.02em}
+#loader p{color:var(--mut);font-size:13px;margin:4px 0 22px}
+#loader span{display:block;width:180px;height:4px;border-radius:9px;background:#221d1b;margin:0 auto;overflow:hidden}
+#loader span:after{content:"";display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--red2),var(--red));transform:translateX(-100%);animation:fill 1.1s ease-out forwards}
+@keyframes fill{to{transform:none}}
+@keyframes pulse{50%{transform:scale(1.07)}}
+footer{text-align:center;margin-top:60px;padding:22px 20px;color:#5b5547;font-size:14px;border-top:1px solid #e0d9ae}
+footer b{color:var(--ink)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="loader"><div><i>🎓</i><b>Class Tracker</b><p>Getting your classes ready</p><span></span></div></div>
+<header><div class="bar">
+  <div class="logo"><i>🎓</i><div><b>Class Tracker</b><small>Class &amp; workshop tracker</small></div></div>
+  <nav id="nav"></nav>
+  <button class="btn" onclick="openClass()">+ Log class</button>
+</div></header>
+<main class="wrap" id="app"></main>
+
+<footer><div class="dev"><span class="t">Developer information</span>
+<span>Developed by <b>The Rad Company</b></span>
+<span>Developer: <b>Nisharigan Kamaladhas</b></span>
+<span>Email: <a href="mailto:creativeradco@gmail.com">creativeradco@gmail.com</a></span>
+<span>Phone: <a href="tel:+94719294494">+94 719294494</a></span></div></footer>
+<dialog id="dlg"></dialog>
+<div id="toast"></div>
+
+<script>
+/* ---------- storage ---------- */
+const K='classTracker.v1';
+let db=JSON.parse(localStorage.getItem(K)||'null')||{batches:[],classes:[]};
+const save=()=>localStorage.setItem(K,JSON.stringify(db));
+const idb=new Promise((ok,no)=>{const r=indexedDB.open('ctFiles',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>ok(r.result);r.onerror=no});
+const fx=async(mode,fn)=>{const d=await idb;return new Promise((ok,no)=>{const t=d.transaction('f',mode);const q=fn(t.objectStore('f'));t.oncomplete=()=>ok(q&&q.result);t.onerror=no})};
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const uid=()=>Math.random().toString(36).slice(2,10);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inr=n=>'Rs. '+(+n||0).toLocaleString('en-US');
+const today=()=>new Date().toISOString().slice(0,10);
+const D=d=>new Date(d+'T00:00');
+const fmt=(d,o)=>D(d).toLocaleDateString('en-IN',o||{day:'numeric',month:'short',year:'numeric'});
+const batch=id=>db.batches.find(b=>b.id===id)||{name:'(deleted batch)',total:0};
+const bClasses=id=>db.classes.filter(c=>c.batchId===id).sort((a,b)=>a.date.localeCompare(b.date));
+const numOf=c=>bClasses(c.batchId).findIndex(x=>x.id===c.id)+1;
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2200)};
+const modeLabel={classroom:'Classroom',outdoor:'Outdoor / practical',workshop:'Workshop',online:'Online'};
+const kindLabel={regular:'Regular batch',special:'Special class',visiting:'Visiting lecturer'};
+const sum=a=>a.reduce((s,c)=>s+(+c.rate||0),0);
+
+let view='dashboard',filter={batch:'',q:''};
+const tabs=[['dashboard','Dashboard'],['log','Class log'],['batches','Batches'],['payments','Payments'],['data','Backup']];
+function go(v){view=v;render();scrollTo(0,0)}
+
+/* ---------- render ---------- */
+function render(){
+  $('#nav').innerHTML=tabs.map(([k,l])=>`<button class="${k===view?'on':''}" onclick="go('${k}')">${l}</button>`).join('');
+  $('#app').innerHTML=({dashboard:vDash,log:vLog,batches:vBatches,payments:vPay,data:vData})[view]();
+}
+
+function classCard(c){
+  const b=batch(c.batchId);
+  return `<article class="card log">
+   <div class="date"><b>${D(c.date).getDate()}</b><span>${fmt(c.date,{month:'short',year:'numeric'})}<br>${fmt(c.date,{weekday:'short'})}</span></div>
+   <div>
+    <div class="row sp"><div class="row"><span class="pill">${modeLabel[c.mode]||'Classroom'}</span><span class="pill ${c.paid?'ok':'red'}">${c.paid?'Paid '+(c.paidDate?fmt(c.paidDate,{day:'numeric',month:'short'}):''):'Payment pending'}</span></div>
+     <div class="row"><button class="ic" title="Edit" onclick="openClass('${c.id}')">✎</button><button class="ic" title="Delete" onclick="delClass('${c.id}')">✕</button></div></div>
+    <div class="red-t" style="margin-top:14px">${esc(b.name)}${b.institute?' · '+esc(b.institute):''} — Class <span class="num">${numOf(c)}</span>${b.total?' of '+b.total:''}</div>
+    <h3>${esc(c.topic||'Untitled topic')}</h3>
+    <p class="mut">${esc(c.start)}–${esc(c.end)} · ${inr(c.rate)}${c.notes?'<br>'+esc(c.notes):''}</p>
+    ${(c.files||[]).map(f=>`<span class="file" onclick="openFile('${f.id}','${esc(f.name).replace(/'/g,'')}')">📄 ${esc(f.name)}</span>`).join('')}
+   </div></article>`;
+}
+
+function vDash(){
+  const paid=db.classes.filter(c=>c.paid),pend=db.classes.filter(c=>!c.paid);
+  const m=today().slice(0,7),mc=db.classes.filter(c=>c.date.startsWith(m));
+  const active=db.batches.filter(b=>bClasses(b.id).length<b.total||b.kind!=='regular');
+  const recent=[...db.classes].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,3);
+  return `<h1>Your classes, at a glance.</h1><p class="sub">Everything you've taught, and everything you're owed.</p>
+  <div class="grid g4">
+   <div class="card"><div class="lbl">Classes taught</div><div class="big">${db.classes.length}</div></div>
+   <div class="card"><div class="lbl">This month</div><div class="big">${mc.length}<span class="lbl"> classes · ${inr(sum(mc))}</span></div></div>
+   <div class="card glow"><div class="lbl">Payment pending</div><div class="big red">${inr(sum(pend))}</div><div class="mut">${pend.length} classes unpaid</div></div>
+   <div class="card"><div class="lbl">Received so far</div><div class="big">${inr(sum(paid))}</div></div>
+  </div>
+  <h2>Active batches</h2>
+  ${active.length?`<div class="grid g2">${active.map(batchCard).join('')}</div>`:`<div class="empty">No batches yet. <br><br><button class="btn" onclick="openBatch()">+ Add your first batch</button></div>`}
+  <h2>Recent classes</h2>
+  ${recent.length?`<div class="grid">${recent.map(classCard).join('')}</div>`:`<div class="empty">No classes logged yet. Tap “Log class” after your next session.</div>`}`;
+}
+
+function batchCard(b){
+  const cs=bClasses(b.id),n=cs.length,pct=b.total?Math.min(100,n/b.total*100):0;
+  const pend=cs.filter(c=>!c.paid);
+  return `<div class="card ${pend.length?'glow':''}">
+   <div class="row sp"><span class="pill">${kindLabel[b.kind]}</span><div class="row"><button class="ic" onclick="openBatch('${b.id}')">✎</button><button class="ic" onclick="delBatch('${b.id}')">✕</button></div></div>
+   <div class="red-t" style="margin-top:14px">${esc(b.institute||'—')}</div>
+   <h3>${esc(b.name)}</h3>
+   ${b.total?`<div class="prog"><i style="width:${pct}%"></i></div><div class="row sp mut"><span>${n} of ${b.total} classes done</span><span>${Math.max(0,b.total-n)} left</span></div>`:`<p class="mut" style="margin-top:10px">${n} classes taught</p>`}
+   <div class="row sp" style="margin-top:18px"><span class="mut">${inr(b.rate)}/class · ${pend.length?`<b style="color:#ff6a50">${inr(sum(pend))} due</b>`:'all paid'}</span>
+   <button class="btn ghost sm" onclick="filter.batch='${b.id}';go('log')">View log</button></div></div>`;
+}
+
+function vBatches(){
+  return `<div class="row sp"><div><h1>Batches</h1><p class="sub">Regular batches, special classes, workshops and visiting lectures.</p></div><button class="btn" onclick="openBatch()">+ New batch</button></div>
+  ${db.batches.length?`<div class="grid g2">${db.batches.map(batchCard).join('')}</div>`:`<div class="empty">Create a batch first, then log classes against it.</div>`}`;
+}
+
+function vLog(){
+  let list=[...db.classes].sort((a,b)=>b.date.localeCompare(a.date));
+  if(filter.batch)list=list.filter(c=>c.batchId===filter.batch);
+  const q=filter.q.toLowerCase();
+  if(q)list=list.filter(c=>(c.topic+' '+c.notes+' '+(c.files||[]).map(f=>f.name).join(' ')).toLowerCase().includes(q));
+  return `<h1>Class log</h1><p class="sub">What you taught, when, and the material you used.</p>
+  <div class="tools"><select onchange="filter.batch=this.value;render()"><option value="">All batches</option>${db.batches.map(b=>`<option value="${b.id}" ${filter.batch===b.id?'selected':''}>${esc(b.name)}</option>`).join('')}</select>
+  <input type="search" placeholder="Search topics and notes" value="${esc(filter.q)}" oninput="filter.q=this.value;clearTimeout(window._t);window._t=setTimeout(()=>{render();const i=$('.tools input');i.focus();i.setSelectionRange(99,99)},250)"></div>
+  ${list.length?`<div class="grid">${list.map(classCard).join('')}</div>`:`<div class="empty">No classes match. Tap “Log class” to add one.</div>`}`;
+}
+
+function vPay(){
+  const pend=db.classes.filter(c=>!c.paid).sort((a,b)=>a.date.localeCompare(b.date));
+  const groups=db.batches.map(b=>[b,pend.filter(c=>c.batchId===b.id)]).filter(g=>g[1].length);
+  const paid=db.classes.filter(c=>c.paid).sort((a,b)=>(b.paidDate||'').localeCompare(a.paidDate||'')).slice(0,15);
+  return `<h1>Payments</h1><p class="sub">Tick the classes the institute has paid for, then mark them as received.</p>
+  <div class="grid g4" style="margin-bottom:8px"><div class="card glow"><div class="lbl">Total due</div><div class="big red">${inr(sum(pend))}</div></div><div class="card"><div class="lbl">Received</div><div class="big">${inr(sum(db.classes.filter(c=>c.paid)))}</div></div></div>
+  ${groups.length?groups.map(([b,cs])=>`<div class="card" style="margin-top:18px"><div class="row sp"><div><div class="red-t">${esc(b.institute||kindLabel[b.kind])}</div><h3>${esc(b.name)}</h3></div>
+    <div class="row"><b>${inr(sum(cs))}</b><button class="btn ghost sm" onclick="selAll('${b.id}')">Select all</button><button class="btn sm" onclick="markPaid('${b.id}')">Mark paid</button></div></div>
+    <div style="margin-top:12px">${cs.map(c=>`<label class="pay"><input type="checkbox" data-b="${b.id}" value="${c.id}"><span class="grow"><b>Class ${numOf(c)}</b> · ${esc(c.topic)}<br><span class="mut">${fmt(c.date)}</span></span><b>${inr(c.rate)}</b></label>`).join('')}</div></div>`).join(''):`<div class="empty" style="margin-top:18px">Nothing pending. You're all caught up.</div>`}
+  <h2>Recently received</h2>
+  <div class="card">${paid.length?paid.map(c=>`<div class="pay"><span class="grow"><b>${esc(batch(c.batchId).name)}</b> · Class ${numOf(c)}<br><span class="mut">${esc(c.topic)} · paid ${c.paidDate?fmt(c.paidDate):''}</span></span><b>${inr(c.rate)}</b></div>`).join(''):'<p class="mut">No payments recorded yet.</p>'}</div>`;
+}
+const selAll=id=>document.querySelectorAll(`input[data-b="${id}"]`).forEach(i=>i.checked=true);
+function markPaid(id){
+  const ids=[...document.querySelectorAll(`input[data-b="${id}"]:checked`)].map(i=>i.value);
+  if(!ids.length)return toast('Tick at least one class');
+  db.classes.forEach(c=>{if(ids.includes(c.id)){c.paid=true;c.paidDate=today()}});
+  save();render();toast(ids.length+' classes marked as paid');
+}
+
+function vData(){
+  return `<h1>Backup</h1><p class="sub">Your data lives in this browser only. Download a backup regularly, and use it to move to another device.</p>
+  <div class="grid g2"><div class="card"><h3>Download backup</h3><p class="mut">All batches, classes and attached PDFs in one file.</p><br><button class="btn" onclick="exportAll()">Download backup</button></div>
+  <div class="card"><h3>Restore from backup</h3><p class="mut">This replaces what is currently saved here.</p><br><label class="btn ghost" style="cursor:pointer">Choose backup file<input type="file" accept=".json" hidden onchange="importAll(this.files[0])"></label></div></div>`;
+}
+async function exportAll(){
+  const files={};
+  for(const c of db.classes)for(const f of c.files||[]){
+    const blob=await fx('readonly',s=>s.get(f.id));
+    if(blob)files[f.id]=await new Promise(r=>{const x=new FileReader();x.onload=()=>r(x.result);x.readAsDataURL(blob)});
+  }
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify({db,files})],{type:'application/json'}));
+  a.download='class-tracker-backup-'+today()+'.json';a.click();toast('Backup downloaded');
+}
+async function importAll(file){
+  if(!file||!confirm('Replace all current data with this backup?'))return;
+  try{
+    const j=JSON.parse(await file.text());db=j.db;save();
+    for(const [id,u] of Object.entries(j.files||{})){const b=await (await fetch(u)).blob();await fx('readwrite',s=>s.put(b,id))}
+    render();toast('Backup restored');
+  }catch(e){toast('That file is not a valid backup')}
+}
+
+/* ---------- dialogs ---------- */
+const dlg=$('#dlg');
+let pend=[],keep=[];
+function openBatch(id){
+  const b=db.batches.find(x=>x.id===id)||{kind:'regular',total:20,rate:5000,name:'',institute:''};
+  dlg.innerHTML=`<form class="f" onsubmit="event.preventDefault();saveBatch('${id||''}',this)">
+   <h3 class="w">${id?'Edit batch':'New batch'}</h3>
+   <label class="w">Batch name<input name="name" required placeholder="e.g. Batch 12 or Weekend Workshop" value="${esc(b.name)}"></label>
+   <label>Institute<input name="institute" placeholder="e.g. Institute name" value="${esc(b.institute)}"></label>
+   <label>Type<select name="kind">${Object.entries(kindLabel).map(([k,l])=>`<option value="${k}" ${b.kind===k?'selected':''}>${l}</option>`).join('')}</select></label>
+   <label>Total classes <input name="total" type="number" min="0" value="${b.total}"></label>
+   <label>Pay per class (Rs.)<input name="rate" type="number" min="0" value="${b.rate}"></label>
+   <div class="w row sp"><button type="button" class="btn ghost" onclick="dlg.close()">Cancel</button><button class="btn">Save batch</button></div></form>`;
+  dlg.showModal();
+}
+function saveBatch(id,f){
+  const v=Object.fromEntries(new FormData(f));v.total=+v.total;v.rate=+v.rate;
+  if(id)Object.assign(db.batches.find(b=>b.id===id),v);else db.batches.push({id:uid(),...v});
+  save();dlg.close();render();toast('Batch saved');
+}
+function delBatch(id){
+  const n=bClasses(id).length;
+  if(!confirm(`Delete this batch${n?` and its ${n} logged classes`:''}?`))return;
+  db.classes.filter(c=>c.batchId===id).forEach(c=>(c.files||[]).forEach(f=>fx('readwrite',s=>s.delete(f.id))));
+  db.classes=db.classes.filter(c=>c.batchId!==id);db.batches=db.batches.filter(b=>b.id!==id);save();render();
+}
+
+function openClass(id){
+  if(!db.batches.length){toast('Create a batch first');return openBatch()}
+  const c=db.classes.find(x=>x.id===id)||{batchId:filter.batch||db.batches[0].id,date:today(),start:'10:00',end:'14:00',mode:'classroom',topic:'',notes:'',rate:db.batches.find(b=>b.id===(filter.batch||db.batches[0].id)).rate,paid:false,files:[]};
+  pend=[];keep=[...(c.files||[])];
+  dlg.innerHTML=`<form class="f" id="cf" onsubmit="event.preventDefault();saveClass('${id||''}',this)">
+   <h3 class="w">${id?'Edit class':'Log a class'}</h3>
+   <label class="w">Batch<select name="batchId" onchange="const b=db.batches.find(x=>x.id===this.value);this.form.rate.value=b.rate;this.form.paid.checked=b.kind==='special'">${db.batches.map(b=>`<option value="${b.id}" ${b.id===c.batchId?'selected':''}>${esc(b.name)}${b.institute?' — '+esc(b.institute):''}</option>`).join('')}</select></label>
+   <label>Date<input type="date" name="date" required value="${c.date}"></label>
+   <label>Mode<select name="mode"><option value="classroom" ${c.mode==='classroom'?'selected':''}>Classroom</option><option value="outdoor" ${c.mode==='outdoor'?'selected':''}>Outdoor / practical</option><option value="workshop" ${c.mode==='workshop'?'selected':''}>Workshop</option><option value="online" ${c.mode==='online'?'selected':''}>Online</option></select></label>
+   <label>Start<input type="time" name="start" value="${c.start}"></label>
+   <label>End<input type="time" name="end" value="${c.end}"></label>
+   <label class="w">What did you teach?<input name="topic" required placeholder="e.g. Introduction to lighting" value="${esc(c.topic)}"></label>
+   <label class="w">Notes<textarea name="notes" rows="3" placeholder="Assignments given, student progress, things to repeat…">${esc(c.notes)}</textarea></label>
+   <label class="w">Teaching material (PDF)<input type="file" accept="application/pdf" multiple onchange="addFiles(this)"></label>
+   <div class="w" id="fl"></div>
+   <label>Pay for this class (Rs.)<input type="number" name="rate" min="0" value="${c.rate}"></label>
+   <label>Payment date<input type="date" name="paidDate" value="${c.paidDate||''}"></label>
+   <label class="w chk"><input type="checkbox" name="paid" ${c.paid?'checked':''}>Already paid (tick for same-day payment)</label>
+   <div class="w row sp"><button type="button" class="btn ghost" onclick="dlg.close()">Cancel</button><button class="btn">Save class</button></div></form>`;
+  drawFiles();dlg.showModal();
+}
+function addFiles(i){pend.push(...i.files);i.value='';drawFiles()}
+function drawFiles(){
+  $('#fl').innerHTML=keep.map((f,i)=>`<span class="file" onclick="keep.splice(${i},1);drawFiles()">📄 ${esc(f.name)} ✕</span>`).join('')+pend.map((f,i)=>`<span class="file" onclick="pend.splice(${i},1);drawFiles()">📎 ${esc(f.name)} (new) ✕</span>`).join('');
+}
+async function saveClass(id,f){
+  const v=Object.fromEntries(new FormData(f));
+  v.paid=f.paid.checked;v.rate=+v.rate;
+  if(v.paid&&!v.paidDate)v.paidDate=v.date;if(!v.paid)v.paidDate='';
+  const old=id?db.classes.find(c=>c.id===id):null;
+  for(const o of (old?.files||[]))if(!keep.find(k=>k.id===o.id))await fx('readwrite',s=>s.delete(o.id));
+  const files=[...keep];
+  for(const p of pend){const fid=uid();await fx('readwrite',s=>s.put(p,fid));files.push({id:fid,name:p.name})}
+  v.files=files;
+  if(old)Object.assign(old,v);else db.classes.push({id:uid(),...v});
+  save();dlg.close();render();toast('Class saved');
+}
+async function delClass(id){
+  if(!confirm('Delete this class entry?'))return;
+  const c=db.classes.find(x=>x.id===id);
+  for(const f of c.files||[])await fx('readwrite',s=>s.delete(f.id));
+  db.classes=db.classes.filter(x=>x.id!==id);save();render();
+}
+async function openFile(id,name){
+  const b=await fx('readonly',s=>s.get(id));
+  if(!b)return toast('File not found on this device. Restore a backup.');
+  window.open(URL.createObjectURL(b),'_blank');
+}
+render();
+setTimeout(()=>{const l=$('#loader');l.classList.add('off');setTimeout(()=>l.remove(),600)},1200);
+</script>
+</body>
+</html>
