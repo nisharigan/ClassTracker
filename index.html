@@ -76,6 +76,16 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 #toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(90px);background:var(--ink);color:var(--txt);padding:13px 22px;border-radius:999px;border:1px solid var(--red);transition:.3s;z-index:99}
 #toast.on{transform:translateX(-50%)}
 @media(max-width:640px){.log{grid-template-columns:1fr}.date{border:0;text-align:left;display:flex;gap:10px;align-items:baseline;padding:0}.f{grid-template-columns:1fr}.bar{gap:10px}.card{padding:20px}}
+.ic.info{width:42px;height:42px;font-family:Georgia,serif;font-style:italic;font-weight:700;font-size:20px;border-color:#4a3c36}
+.ic.info.on{border-color:var(--red);color:#ff6a50}
+.list{list-style:none;padding:0;display:grid;gap:12px;margin-top:14px}
+.list li{display:flex;gap:12px;color:var(--cream);font-size:15px;line-height:1.5}
+.list li:before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--red);margin-top:8px;box-shadow:0 0 10px var(--red)}
+.dev-row{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid #1f1a18;flex-wrap:wrap}
+.dev-row span{color:var(--mut);font-size:14px}
+.dev-row b,.dev-row a{font-weight:600;color:var(--txt);text-decoration:none}
+.dev-row a{color:#ff6a50}
+.dev-row a:hover{text-shadow:0 0 12px rgba(210,54,30,.8)}
 /* polish: hover glow */
 .btn,.card,.ic,.file,.pill,nav button,.tools input,.tools select,.f input,.f select,.f textarea,.empty{transition:box-shadow .25s,border-color .25s,transform .2s,color .2s,background .2s}
 .btn:hover,.btn.ghost:hover{box-shadow:0 0 0 1px rgba(255,120,90,.55),0 0 30px rgba(210,54,30,.65),0 10px 30px -8px rgba(210,54,30,.7)}
@@ -111,7 +121,7 @@ footer .dev .t{color:#ff6a50;font-weight:700;font-size:15px}
 #loader span:after{content:"";display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--red2),var(--red));transform:translateX(-100%);animation:fill 1.1s ease-out forwards}
 @keyframes fill{to{transform:none}}
 @keyframes pulse{50%{transform:scale(1.07)}}
-footer{text-align:center;margin-top:60px;padding:22px 20px;color:#5b5547;font-size:14px;border-top:1px solid #e0d9ae}
+footer{text-align:center;margin-top:60px;padding:22px 20px;color:#5b5547;font-size:13px;border-top:1px solid #e0d9ae}
 footer b{color:var(--ink)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -122,14 +132,11 @@ footer b{color:var(--ink)}
   <div class="logo"><i>🎓</i><div><b>Class Tracker</b><small>Class &amp; workshop tracker</small></div></div>
   <nav id="nav"></nav>
   <button class="btn" onclick="openClass()">+ Log class</button>
+  <button class="ic info" title="About this program" aria-label="About this program" onclick="go('about')">i</button>
 </div></header>
 <main class="wrap" id="app"></main>
 
-<footer><div class="dev"><span class="t">Developer information</span>
-<span>Developed by <b>The Rad Company</b></span>
-<span>Developer: <b>Nisharigan Kamaladhas</b></span>
-<span>Email: <a href="mailto:creativeradco@gmail.com">creativeradco@gmail.com</a></span>
-<span>Phone: <a href="tel:+94719294494">+94 719294494</a></span></div></footer>
+<footer>Developed by <b>The Rad Company</b></footer>
 <dialog id="dlg"></dialog>
 <div id="toast"></div>
 
@@ -163,8 +170,9 @@ function go(v){view=v;render();scrollTo(0,0)}
 
 /* ---------- render ---------- */
 function render(){
+  document.querySelector('.info').classList.toggle('on',view==='about');
   $('#nav').innerHTML=tabs.map(([k,l])=>`<button class="${k===view?'on':''}" onclick="go('${k}')">${l}</button>`).join('');
-  $('#app').innerHTML=({dashboard:vDash,log:vLog,batches:vBatches,payments:vPay,data:vData})[view]();
+  $('#app').innerHTML=({dashboard:vDash,log:vLog,batches:vBatches,payments:vPay,data:vData,about:vAbout})[view]();
 }
 
 function classCard(c){
@@ -247,6 +255,21 @@ function markPaid(id){
   save();render();toast(ids.length+' classes marked as paid');
 }
 
+function vAbout(){
+  return `<div class="row sp"><div><h1>About Class Tracker</h1><p class="sub">A simple log for lecturers and trainers who teach classes, workshops and visiting sessions.</p></div><button class="btn ghost" onclick="go('dashboard')">Back to dashboard</button></div>
+  <div class="grid g2">
+   <div class="card glow"><h3>What it does</h3>
+    <ul class="list"><li>Keep batches, special classes and visiting lectures in one place</li><li>Log every session with its date, mode, topic and notes</li><li>Attach the PDF material you taught from</li><li>Track pending and received payments by batch</li><li>See progress through each batch at a glance</li></ul></div>
+   <div class="card"><h3>Your data</h3>
+    <ul class="list"><li>Everything is saved privately in this browser. Nothing is sent anywhere</li><li>Use Backup regularly to keep a copy of your classes and PDFs</li><li>Restore a backup to continue on another phone or computer</li></ul>
+    <br><button class="btn ghost sm" onclick="go('data')">Open backup</button></div>
+   <div class="card glow" style="grid-column:1/-1"><h3>Developer information</h3><p class="mut" style="margin-bottom:10px">Questions, feedback or ideas for new features? Get in touch.</p>
+    <div class="dev-row"><span>Developed by</span><b>The Rad Company</b></div>
+    <div class="dev-row"><span>Developer</span><b>Nisharigan Kamaladhas</b></div>
+    <div class="dev-row"><span>Email</span><a href="mailto:creativeradco@gmail.com">creativeradco@gmail.com</a></div>
+    <div class="dev-row"><span>Phone</span><a href="tel:+94719294494">+94 719294494</a></div></div>
+  </div>`;
+}
 function vData(){
   return `<h1>Backup</h1><p class="sub">Your data lives in this browser only. Download a backup regularly, and use it to move to another device.</p>
   <div class="grid g2"><div class="card"><h3>Download backup</h3><p class="mut">All batches, classes and attached PDFs in one file.</p><br><button class="btn" onclick="exportAll()">Download backup</button></div>
